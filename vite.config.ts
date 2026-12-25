@@ -9,8 +9,7 @@ export default defineConfig({
   plugins: [
     react(),
     dts({
-      outDir: ['build'],
-      rollupTypes: true,
+      outDirs: ['build'],
       insertTypesEntry: true,
       tsconfigPath: './tsconfig.app.json'
     })

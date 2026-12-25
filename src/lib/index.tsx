@@ -138,6 +138,8 @@ const ReactFlatpickr: React.FC<ReactFlatpickrProps> = ({
   }, [options, updateFlatpickrInstance]);
 
   if (render) {
+    // The callback receives the ref to attach to an element.
+    // eslint-disable-next-line react-hooks/refs
     return render({ value, defaultValue, placeholder, id, ...restProps }, nodeRef);
   }
 

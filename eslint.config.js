@@ -4,23 +4,18 @@ import eslintTs from 'typescript-eslint';
 import eslintReact from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import prettier from 'eslint-config-prettier';
+import prettier from 'eslint-plugin-prettier/recommended';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import importPlugin from 'eslint-plugin-import';
 import pluginJest from 'eslint-plugin-jest';
+import { fixupPluginRules } from '@eslint/compat';
 
 export default eslintTs.config(
   { ignores: ['build'] },
   jsxA11y.flatConfigs.recommended,
   prettier,
   {
-    extends: [
-      eslintJs.configs.recommended,
-      ...eslintTs.configs.recommended,
-      importPlugin.flatConfigs.recommended,
-      importPlugin.flatConfigs.react,
-      importPlugin.flatConfigs.typescript
-    ],
+    extends: [eslintJs.configs.recommended, ...eslintTs.configs.recommended],
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
       ecmaVersion: 2020,
@@ -29,7 +24,18 @@ export default eslintTs.config(
     plugins: {
       react: eslintReact,
       'react-hooks': reactHooks,
-      'react-refresh': reactRefresh
+      'react-refresh': reactRefresh,
+      import: fixupPluginRules(importPlugin)
+    },
+    settings: {
+      'import/resolver': {
+        typescript: {
+          alwaysTryTypes: true
+        },
+        node: {
+          extensions: ['.js', '.ts']
+        }
+      }
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
